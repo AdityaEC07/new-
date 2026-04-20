@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Visionary Growth Solution</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary-blue: #0a192f;
+            --solar-gold: #f39c12;
+            --eco-green: #27ae60;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --gray-text: #adb5bd;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-color: var(--white);
+        }
+
+        section { padding: 80px 10%; }
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        .btn-gold { background: var(--solar-gold); color: white; }
+        .btn-gold:hover { background: #d3850e; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4); }
+
+        .title { text-align: center; margin-bottom: 50px; }
+        .title h2 { font-size: 2.5rem; color: var(--primary-blue); }
+        .title .line { width: 70px; height: 4px; background: var(--solar-gold); margin: 10px auto; }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 10%; background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); }
+        .logo span { color: var(--solar-gold); }
+        .nav-links { display: flex; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { color: var(--primary-blue); font-weight: 500; transition: var(--transition); font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--solar-gold); }
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-blue); }
+
+        /* --- Inner Page Header --- */
+        .page-header {
+            height: 50vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1509391366360-fe5bb583593f?auto=format&fit=crop&q=80&w=1920') center/cover;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white); margin-top: 70px;
+        }
+        .page-header h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .page-header p { font-size: 1.2rem; color: var(--solar-gold); }
+
+        /* --- Our Story Section --- */
+        .story-container { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .story-text { flex: 1; min-width: 300px; }
+        .story-text h3 { color: var(--solar-gold); font-size: 1.5rem; margin-bottom: 15px; }
+        .story-img { flex: 1; min-width: 300px; position: relative; }
+        .story-img img { width: 100%; border-radius: 10px; box-shadow: -20px 20px 0 var(--light-bg); }
+
+        /* --- UPDATED: Mission & Vision with Image --- */
+        .mv-section { background: var(--primary-blue); color: var(--white); }
+        .mv-container { display: flex; align-items: center; gap: 50px; flex-wrap: wrap-reverse; }
+        .mv-content { flex: 1; min-width: 300px; }
+        .mv-image { flex: 1; min-width: 300px; }
+        .mv-image img { width: 100%; border-radius: 10px; border: 4px solid var(--solar-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        
+        .mv-card { margin-bottom: 30px; background: rgba(255,255,255,0.05); padding: 30px; border-radius: 10px; border-left: 4px solid var(--solar-gold); }
+        .mv-card h3 { font-size: 1.8rem; margin-bottom: 10px; display: flex; align-items: center; gap: 15px; }
+        .mv-card h3 i { color: var(--solar-gold); font-size: 2rem; }
+        .mv-card p { color: #ddd; font-size: 1.05rem; }
+
+        /* --- NEW: Meet Our Team Section --- */
+        .team-section { background: var(--white); }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .team-card { text-align: center; background: var(--light-bg); padding: 30px 20px; border-radius: 10px; transition: var(--transition); }
+        .team-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .team-img { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; margin: 0 auto 20px; border: 4px solid var(--solar-gold); }
+        .team-img img { width: 100%; height: 100%; object-fit: cover; }
+        .team-card h3 { color: var(--primary-blue); margin-bottom: 5px; font-size: 1.3rem; }
+        .team-card p { color: var(--solar-gold); font-weight: 600; margin-bottom: 15px; }
+        .team-social a { color: var(--gray-text); margin: 0 10px; font-size: 1.2rem; transition: var(--transition); }
+        .team-social a:hover { color: var(--primary-blue); }
+
+        /* --- Core Values --- */
+        .values-section { background: var(--light-bg); }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .value-box { background: var(--white); padding: 40px 30px; text-align: center; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: var(--transition); }
+        .value-box:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .value-box i { font-size: 2.5rem; color: var(--eco-green); margin-bottom: 20px; }
+        .value-box h4 { color: var(--primary-blue); margin-bottom: 10px; font-size: 1.2rem; }
+
+        /* --- Call To Action Banner --- */
+        .cta-banner { background: var(--solar-gold); text-align: center; padding: 60px 10%; color: var(--white); }
+        .cta-banner h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-blue); }
+        .cta-banner p { font-size: 1.2rem; margin-bottom: 30px; max-width: 700px; margin-inline: auto; color: var(--primary-blue); }
+        .cta-banner .btn-dark { background: var(--primary-blue); color: var(--white); }
+        .cta-banner .btn-dark:hover { background: #071222; }
+
+        /* --- Footer --- */
+        footer { background: var(--primary-blue); color: var(--white); padding: 60px 10% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h3 { color: var(--solar-gold); margin-bottom: 20px; position: relative; }
+        .footer-col h3::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 40px; height: 2px; background: var(--white); }
+        .footer-col p, .footer-col a { color: var(--gray-text); font-size: 0.9rem; margin-bottom: 10px; display: block; transition: var(--transition); }
+        .footer-col a:hover { color: var(--solar-gold); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; padding: 0; }
+        .social-links a:hover { background: var(--solar-gold); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: var(--gray-text); }
+
+        /* Floating WhatsApp */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; box-shadow: 2px 2px 15px rgba(0,0,0,0.2); z-index: 1000; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1); background: #128c7e; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links { position: fixed; top: 70px; right: -100%; background: var(--white); width: 80%; height: 100vh; flex-direction: column; padding: 50px; transition: 0.5s; box-shadow: -5px 0 10px rgba(0,0,0,0.1); }
+            .nav-links.active { right: 0; }
+            .nav-links li { margin: 20px 0; }
+            .menu-btn { display: block; }
+            .page-header h1 { font-size: 2.5rem; }
+            .mv-container { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <div class="logo">Visionary<span>Growth</span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html" style="color: var(--solar-gold);">About Us</a></li>
+            <li><a href="Servie.html">Services</a></li>
+            <li><a href="Gallery.html">Gallery</a></li>
+           <li><a href="Contact.html">Contact</a></li>
+            <li><a href="Contact.html" class="btn btn-gold" style="color: white; padding: 10px 20px;">Get Quote</a></li>
+        </ul>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Page Header (Image Background) -->
+    <header class="page-header">
+        <div>
+            <h1>Who We Are</h1>
+            <p>Powering a Greener, Brighter Tomorrow</p>
+        </div>
+    </header>
+
+    <!-- Our Story Section (Image Included) -->
+    <section class="story-section">
+        <div class="title">
+            <h2>Our Story</h2>
+            <div class="line"></div>
+        </div>
+        <div class="story-container">
+            <div class="story-text">
+                <h3>Leading the Transition to Renewable Energy</h3>
+                <p>Founded on the principle that clean energy should be accessible to everyone, <strong>Visionary Growth Solution</strong> has grown into a trusted leader in the solar engineering and installation sector.</p>
+                <br>
+                <p>We started with a simple goal: to help homeowners and businesses break free from soaring electricity costs while making a positive impact on the environment. Today, we handle end-to-end solar projects, including complex Engineering, Procurement, and Construction (EPC) assignments.</p>
+                <br>
+                <p>Our team of certified engineers, project managers, and technicians work tirelessly to ensure that every solar panel we install operates at peak efficiency for decades to come.</p>
+            </div>
+            <div class="story-img">
+                <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&q=80&w=800" alt="Solar Team Working">
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATED: Mission & Vision Section (With Large HD Image) -->
+    <section class="mv-section">
+        <div class="mv-container">
+            <div class="mv-content">
+                <div class="mv-card">
+                    <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                    <p>To provide high-quality, cost-effective, and highly efficient solar energy solutions. We strive to simplify the transition to renewable energy for our clients by handling everything from initial design and grid connectivity to long-term maintenance.</p>
+                </div>
+                <div class="mv-card">
+                    <h3><i class="fas fa-globe-americas"></i> Our Vision</h3>
+                    <p>To be the catalyst for a sustainable future. We envision a world powered entirely by clean, renewable energy, where businesses and communities thrive without harming the planet or depleting natural resources.</p>
+                </div>
+            </div>
+            <div class="mv-image">
+                <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&q=80&w=800" alt="Beautiful Commercial Solar Farm at Sunrise">
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Core Values Section (Icons) -->
+    <section class="values-section">
+        <div class="title">
+            <h2>Our Core Values</h2>
+            <div class="line"></div>
+        </div>
+        <div class="values-grid">
+            <div class="value-box">
+                <i class="fas fa-lightbulb"></i>
+                <h4>Innovation</h4>
+                <p>We utilize the latest Tier-1 solar technology and smart monitoring systems.</p>
+            </div>
+            <div class="value-box">
+                <i class="fas fa-leaf"></i>
+                <h4>Sustainability</h4>
+                <p>Protecting the environment is at the heart of our business.</p>
+            </div>
+            <div class="value-box">
+                <i class="fas fa-handshake"></i>
+                <h4>Integrity</h4>
+                <p>We believe in transparent pricing and honest energy estimates.</p>
+            </div>
+            <div class="value-box">
+                <i class="fas fa-user-shield"></i>
+                <h4>Customer First</h4>
+                <p>From maintenance to paperwork, your peace of mind is our priority.</p>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="font-size: 1.4rem; color: white; margin-bottom: 15px;">
+                    VISIONARY<span style="color: var(--solar-gold);">GROWTH</span>
+                </div>
+                <p>Empowering businesses and homes with sustainable, affordable solar solutions. Switch today and save tomorrow.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#services">Our Services</a>
+                <a href="index.html#projects">Recent Projects</a>
+                <a href="index.html#contact">Get a Quote</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--solar-gold); width: 20px;"></i> 123 Solar Estate, Energy Hub, City</p>
+                <p><i class="fas fa-phone-alt" style="color: var(--solar-gold); width: 20px;"></i> +1 (234) 567 8900</p>
+                <p><i class="fas fa-envelope" style="color: var(--solar-gold); width: 20px;"></i> info@visionarygrowth.com</p>
+            </div>
+            <div class="footer-col">
+                <h3>Business Hours</h3>
+                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                <p>Saturday: 10:00 AM - 2:00 PM</p>
+                <p>Sunday: Closed</p>
+                <p style="color: var(--solar-gold); font-weight: 600; margin-top: 10px;">24/7 Monitoring Support</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Visionary Growth Solution. All Rights Reserved. | Designed for Sustainability</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

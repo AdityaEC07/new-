@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visionary Growth Solution | Solar Energy Experts</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary-blue: #0a192f;
+            --solar-gold: #f39c12;
+            --eco-green: #27ae60;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --gray-text: #adb5bd;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- Global Styles --- */
+        section { padding: 80px 10%; }
+        a { text-decoration: none; }
+        ul { list-style: none; }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        .btn-gold { background: var(--solar-gold); color: white; }
+        .btn-gold:hover { background: #d3850e; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4); }
+
+        .title { text-align: center; margin-bottom: 50px; }
+        .title h2 { font-size: 2.5rem; color: var(--primary-blue); }
+        .title .line { width: 70px; height: 4px; background: var(--solar-gold); margin: 10px auto; }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 10%; background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); }
+        .logo span { color: var(--solar-gold); }
+        .nav-links { display: flex; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { color: var(--primary-blue); font-weight: 500; transition: var(--transition); font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--solar-gold); }
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-blue); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.7)), url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=1920') center/cover;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white); padding-top: 80px;
+        }
+        .hero-content h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 20px; line-height: 1.2; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 30px; max-width: 800px; margin-inline: auto; }
+
+        /* --- NEW: Benefits Section --- */
+        .benefits { background: var(--light-bg); }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .benefit-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-top: 4px solid var(--solar-gold);
+        }
+        .benefit-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .benefit-card i {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            background: rgba(243, 156, 18, 0.2);
+            width: 80px; height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .benefit-card h3 { color: var(--primary-blue); margin-bottom: 15px; }
+
+        /* --- About Section --- */
+        .about-container { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-img { flex: 1; min-width: 300px; }
+        .about-img img { width: 100%; border-radius: 10px; box-shadow: 20px 20px 0 var(--solar-gold); }
+
+        /* --- Achievements Section --- */
+        .achievements {
+            background: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.9)), url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80&w=1920') center/cover fixed;
+            padding: 60px 10%; color: var(--white);
+        }
+        .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
+        .stat-box i { font-size: 3rem; color: var(--solar-gold); margin-bottom: 15px; }
+        .stat-box h3 { font-size: 2.5rem; display: inline-block; }
+        .stat-box span { font-size: 2.5rem; color: var(--solar-gold); font-weight: bold; }
+        .stat-box p { font-size: 1.1rem; margin-top: 5px; color: #ddd; }
+
+        /* --- Services Section (HD Images) --- */
+        .services { background: var(--light-bg); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        
+        .service-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: var(--transition); border-bottom: 4px solid transparent; }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--solar-gold); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .service-img { width: 100%; height: 220px; overflow: hidden; position: relative; }
+        .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .service-card:hover .service-img img { transform: scale(1.1); }
+        .service-content { padding: 0 30px 30px 30px; text-align: center; }
+        .service-content i { font-size: 2rem; color: var(--solar-gold); background: var(--white); width: 70px; height: 70px; line-height: 70px; border-radius: 50%; margin-top: -35px; margin-bottom: 20px; position: relative; z-index: 2; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: inline-block; }
+        .service-content h3 { margin-bottom: 15px; color: var(--primary-blue); font-size: 1.3rem; }
+        .service-content p { color: var(--text-dark); font-size: 0.95rem; }
+
+        /* --- Why Choose Us --- */
+        .why-us { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+        .why-box { flex: 1; min-width: 300px; }
+        .feature-item { display: flex; align-items: center; margin-bottom: 20px; }
+        .feature-item i { background: var(--solar-gold); color: white; padding: 10px; border-radius: 50%; margin-right: 15px; font-size: 1.2rem; }
+
+        /* --- Projects --- */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .project-item { position: relative; overflow: hidden; border-radius: 8px; height: 250px; }
+        .project-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .project-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.85); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: var(--transition); color: white; padding: 20px; text-align: center; }
+        .project-item:hover .project-overlay { opacity: 1; }
+        .project-item:hover img { transform: scale(1.1); }
+
+        /* --- Contact --- */
+        .contact-container { display: flex; flex-wrap: wrap; gap: 50px; }
+        .contact-info { flex: 1; min-width: 300px; }
+        .contact-form { flex: 1.5; min-width: 300px; background: var(--light-bg); padding: 40px; border-radius: 8px; }
+        .contact-form input, .contact-form textarea, .contact-form select { width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; font-size: 1rem; }
+
+        /* --- Footer --- */
+        footer { background: var(--primary-blue); color: var(--white); padding: 60px 10% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h3 { color: var(--solar-gold); margin-bottom: 20px; position: relative; }
+        .footer-col h3::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 40px; height: 2px; background: var(--white); }
+        .footer-col p, .footer-col a { color: var(--gray-text); font-size: 0.9rem; margin-bottom: 10px; display: block; transition: var(--transition); }
+        .footer-col a:hover { color: var(--solar-gold); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; padding: 0; }
+        .social-links a:hover { background: var(--solar-gold); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: var(--gray-text); }
+
+        /* Floating WhatsApp */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; box-shadow: 2px 2px 15px rgba(0,0,0,0.2); z-index: 1000; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1); background: #128c7e; }
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 992px) {
+            .nav-links { position: fixed; top: 70px; right: -100%; background: var(--white); width: 80%; height: 100vh; flex-direction: column; padding: 50px; transition: 0.5s; box-shadow: -5px 0 10px rgba(0,0,0,0.1); }
+            .nav-links.active { right: 0; }
+            .nav-links li { margin: 20px 0; }
+            .menu-btn { display: block; }
+            .stat-box { margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <div class="logo">Visionary<span>Growth</span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Servie.html">Services</a></li>
+            <li><a href="Gallery.html">Gallery</a></li>
+            <li><a href="Contact.html">Contact</a></li>    
+            <li><a href="Contact.html" class="btn btn-gold" style="color: white; padding: 10px 20px;">Get Quote</a></li>
+        </ul>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Home Page / Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Power Your Future with Solar Energy</h1>
+            <p>Affordable, reliable, and sustainable solar systems. Cut your electricity bills today while protecting the planet for tomorrow.</p>
+            <a href="#contact" class="btn btn-gold">Start Saving Now</a>
+        </div>
+    </section>
+
+    <!-- NEW: Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="title">
+            <h2>Why Switch to Solar?</h2>
+            <div class="line"></div>
+            <p>Unlock the incredible advantages of renewable energy for your home or business.</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <i class="fas fa-piggy-bank"></i>
+                <h3>Massive Cost Savings</h3>
+                <p>Drastically reduce or completely eliminate your monthly electricity bills. Solar panels pay for themselves and lock in low energy rates for decades.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-leaf"></i>
+                <h3>Eco-Friendly Impact</h3>
+                <p>Significantly reduce your carbon footprint. Solar is a 100% clean, renewable energy source that helps fight climate change and pollution.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Energy Independence</h3>
+                <p>Protect yourself from unpredictable utility rate hikes and grid outages. Generate your own power and take control of your energy future.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Increased Property Value</h3>
+                <p>Homes and commercial buildings equipped with solar energy systems see a significant increase in market appeal and overall property value.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements / Milestones Section -->
+    <section class="achievements" id="achievements">
+        <div class="achievements-grid" id="counter-section">
+            <div class="stat-box">
+                <i class="fas fa-solar-panel"></i><br>
+                <h3 class="counter" data-target="50">0</h3><span>+ MW</span>
+                <p>Capacity Installed</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-project-diagram"></i><br>
+                <h3 class="counter" data-target="350">0</h3><span>+</span>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-leaf"></i><br>
+                <h3 class="counter" data-target="15000">55</h3><span>+</span>
+                <p>Tons CO2 Reduced</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-users"></i><br>
+                <h3 class="counter" data-target="100">0</h3><span>%</span>
+                <p>Client Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section with HD Images -->
+    <section class="services" id="services">
+        <div class="title">
+            <h2>Our Core Services</h2>
+            <div class="line"></div>
+            <p>End-to-end solar solutions handled completely by our experts.</p>
+        </div>
+        <div class="grid">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&q=80&w=600" alt="Solar Engineering Design">
+                </div>
+                <div class="service-content">
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h3>Design & Engineering</h3>
+                    <p>Custom layouts and electrical blueprints optimized for maximum energy yield.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80&w=600" alt="EPC Solar Projects">
+                </div>
+                <div class="service-content">
+                    <i class="fas fa-tools"></i>
+                    <h3>Complete EPC</h3>
+                    <p>Turnkey Engineering, Procurement, and Construction services for all scale projects.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=600" alt="Solar Panel Installation">
+                </div>
+                <div class="service-content">
+                    <i class="fas fa-hard-hat"></i>
+                    <h3>Installation</h3>
+                    <p>Professional setup by certified technicians ensuring safety, durability, and longevity.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=600" alt="Net Metering and Power Grid">
+                </div>
+                <div class="service-content">
+                    <i class="fas fa-file-signature"></i>
+                    <h3>Net Metering</h3>
+                    <p>We handle all government approvals and power grid connectivity paperwork for you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-choose-us" style="background: var(--white);">
+        <div class="why-us">
+            <div class="why-box">
+                <div class="title" style="text-align: left;">
+                    <h2>Why Choose Us</h2>
+                    <div class="line" style="margin-left: 0;"></div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h4>Experienced Engineers</h4>
+                        <p>Decades of combined expertise in large-scale solar project management.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-wallet"></i>
+                    <div>
+                        <h4>Cost-Effective Solutions</h4>
+                        <p>High-efficiency systems mapped specifically to fit your budget and ROI goals.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-headset"></i>
+                    <div>
+                        <h4>Complete Support</h4>
+                        <p>From initial site inspection to lifelong panel maintenance and cleaning.</p>
+                    </div>
+                </div>
+            </div>
+          <img class="service-card"  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQLeEVZdr6szmMJv5EU_1SY7w6e5WeV0wSZQ&s ">
+        </div>
+    </section>
+
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="font-size: 1.4rem; color: white; margin-bottom: 15px;">
+                    VISIONARY<span style="color: var(--solar-gold);">GROWTH</span>
+                </div>
+                <p>Empowering businesses and homes with sustainable, affordable solar solutions. Switch today and save tomorrow.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#benefits">Why Solar?</a>
+                <a href="#services">Our Services</a>
+                <a href="#projects">Recent Projects</a>
+                <a href="#contact">Get a Quote</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--solar-gold); width: 20px;"></i> 123 Solar Estate, Energy Hub, City</p>
+                <p><i class="fas fa-phone-alt" style="color: var(--solar-gold); width: 20px;"></i> +1 (234) 567 8900</p>
+                <p><i class="fas fa-envelope" style="color: var(--solar-gold); width: 20px;"></i> info@visionarygrowth.com</p>
+            </div>
+            <div class="footer-col">
+                <h3>Business Hours</h3>
+                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                <p>Saturday: 10:00 AM - 2:00 PM</p>
+                <p>Sunday: Closed</p>
+                <p style="color: var(--solar-gold); font-weight: 600; margin-top: 10px;">24/7 Monitoring Support</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Visionary Growth Solution. All Rights Reserved. | Designed for Sustainability</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // 2. Smooth Scroll & Close Mobile Menu
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // 3. Form Submission Alert Mockup
+        document.getElementById('solarForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your solar quote request has been received. Our engineers will contact you shortly.');
+            this.reset();
+        });
+
+        // 4. Number Counter Animation for Achievements
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; 
+
+        const startCounting = (counter) => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(updateCount, 15);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            updateCount();
+        };
+
+        let counted = false;
+        window.addEventListener('scroll', () => {
+            const achieveSection = document.getElementById('achievements');
+            if (!achieveSection) return;
+            
+            const sectionPos = achieveSection.getBoundingClientRect().top;
+            const screenPos = window.innerHeight;
+
+            if (sectionPos < screenPos && !counted) {
+                counters.forEach(counter => startCounting(counter));
+                counted = true;
+            }
+        });
+    </script>
+</body>
+</html>

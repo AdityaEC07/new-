@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Visionary Growth Solution</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary-blue: #0a192f;
+            --solar-gold: #f39c12;
+            --eco-green: #27ae60;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --gray-text: #adb5bd;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-color: var(--white);
+        }
+
+        section { padding: 80px 10%; }
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        .btn-gold { background: var(--solar-gold); color: white; }
+        .btn-gold:hover { background: #d3850e; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4); }
+
+        .title { text-align: center; margin-bottom: 50px; }
+        .title h2 { font-size: 2.5rem; color: var(--primary-blue); }
+        .title .line { width: 70px; height: 4px; background: var(--solar-gold); margin: 10px auto; }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 10%; background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); }
+        .logo span { color: var(--solar-gold); }
+        .nav-links { display: flex; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { color: var(--primary-blue); font-weight: 500; transition: var(--transition); font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--solar-gold); }
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-blue); }
+
+        /* --- Inner Page Header --- */
+        .page-header {
+            height: 50vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80&w=1920') center/cover;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white); margin-top: 70px;
+        }
+        .page-header h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .page-header p { font-size: 1.2rem; color: var(--solar-gold); }
+
+        /* --- Detailed Services (Zig-Zag Layout) --- */
+        .detailed-services { background: var(--white); }
+        .service-row {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+        .service-row:nth-child(even) {
+            flex-direction: row-reverse; /* Flips image and text for even rows */
+        }
+        .service-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+        }
+        .service-image img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .service-image:hover img {
+            transform: scale(1.05);
+        }
+        .service-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        .service-info i {
+            font-size: 2.5rem;
+            color: var(--solar-gold);
+            margin-bottom: 20px;
+        }
+        .service-info h3 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        .service-info p {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+        .service-info ul {
+            margin-top: 15px;
+        }
+        .service-info ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .service-info ul li i {
+            color: var(--eco-green);
+            font-size: 1rem;
+            margin-bottom: 0;
+            margin-right: 15px;
+        }
+
+        /* --- How It Works Section --- */
+        .process-section { background: var(--light-bg); }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+        .process-step {
+            text-align: center;
+            background: var(--white);
+            padding: 40px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+        .process-step:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--solar-gold);
+        }
+        .step-number {
+            background: var(--primary-blue);
+            color: var(--solar-gold);
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        .process-step h4 { color: var(--primary-blue); font-size: 1.3rem; margin-bottom: 10px; }
+
+        /* --- Call To Action Banner --- */
+        .cta-banner { background: var(--solar-gold); text-align: center; padding: 60px 10%; color: var(--white); }
+        .cta-banner h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-blue); }
+        .cta-banner p { font-size: 1.2rem; margin-bottom: 30px; max-width: 700px; margin-inline: auto; color: var(--primary-blue); }
+        .cta-banner .btn-dark { background: var(--primary-blue); color: var(--white); }
+        .cta-banner .btn-dark:hover { background: #071222; }
+
+        /* --- Footer --- */
+        footer { background: var(--primary-blue); color: var(--white); padding: 60px 10% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h3 { color: var(--solar-gold); margin-bottom: 20px; position: relative; }
+        .footer-col h3::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 40px; height: 2px; background: var(--white); }
+        .footer-col p, .footer-col a { color: var(--gray-text); font-size: 0.9rem; margin-bottom: 10px; display: block; transition: var(--transition); }
+        .footer-col a:hover { color: var(--solar-gold); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; padding: 0; }
+        .social-links a:hover { background: var(--solar-gold); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: var(--gray-text); }
+
+        /* Floating WhatsApp */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; box-shadow: 2px 2px 15px rgba(0,0,0,0.2); z-index: 1000; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1); background: #128c7e; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links { position: fixed; top: 70px; right: -100%; background: var(--white); width: 80%; height: 100vh; flex-direction: column; padding: 50px; transition: 0.5s; box-shadow: -5px 0 10px rgba(0,0,0,0.1); }
+            .nav-links.active { right: 0; }
+            .nav-links li { margin: 20px 0; }
+            .menu-btn { display: block; }
+            .page-header h1 { font-size: 2.5rem; }
+            .service-row, .service-row:nth-child(even) { flex-direction: column; gap: 30px; margin-bottom: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <div class="logo">Visionary<span>Growth</span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Servie.html">Services</a></li>
+            <li><a href="Gallery.html">Gallery</a></li>
+            <li><a href="Contact.html">Contact</a></li>    
+            <li><a href="Contact.html" class="btn btn-gold" style="color: white; padding: 10px 20px;">Get Quote</a></li>
+        </ul>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Page Header (Image Background) -->
+    <header class="page-header">
+        <div>
+            <h1>Our Services</h1>
+            <p>End-to-End Solar Solutions Tailored for You</p>
+        </div>
+    </header>
+
+    <!-- Detailed Services Section (Zig-Zag Layout) -->
+    <section class="detailed-services">
+        <div class="title">
+            <h2>What We Do</h2>
+            <div class="line"></div>
+            <p>We handle the technical complexity so you can enjoy the clean energy benefits.</p>
+        </div>
+
+        <!-- Service 1: Design & Engineering -->
+        <div class="service-row">
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&q=80&w=800" alt="Solar Engineering Design">
+            </div>
+            <div class="service-info">
+                <i class="fas fa-pencil-ruler"></i>
+                <h3>Design & Engineering</h3>
+                <p>Every building is unique, and so is our approach. Our expert engineers conduct comprehensive site surveys to analyze your energy needs, roof orientation, and shading profiles.</p>
+                <p>We use state-of-the-art software to create 3D blueprints and electrical schematics, ensuring maximum energy yield and structural safety.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Complete site feasibility analysis</li>
+                    <li><i class="fas fa-check-circle"></i> 3D shade modeling and yield prediction</li>
+                    <li><i class="fas fa-check-circle"></i> Custom structural engineering blueprints</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Service 2: EPC Projects -->
+        <div class="service-row">
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&q=80&w=800" alt="EPC Solar Projects">
+            </div>
+            <div class="service-info">
+                <i class="fas fa-tools"></i>
+                <h3>Complete EPC Solutions</h3>
+                <p>We offer turnkey Engineering, Procurement, and Construction (EPC) services for commercial, industrial, and large-scale residential projects. This means you sign one contract, and we deliver a fully operational power plant.</p>
+                <p>We procure tier-1 panels, high-efficiency inverters, and heavy-duty mounting structures directly from trusted global manufacturers.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Single-point responsibility from start to finish</li>
+                    <li><i class="fas fa-check-circle"></i> Procurement of premium, warranty-backed equipment</li>
+                    <li><i class="fas fa-check-circle"></i> Strict adherence to local and international safety standards</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Service 3: Installation -->
+        <div class="service-row">
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=800" alt="Solar Panel Installation">
+            </div>
+            <div class="service-info">
+                <i class="fas fa-hard-hat"></i>
+                <h3>Professional Installation</h3>
+                <p>A solar system is only as good as its installation. Our certified technicians have years of field experience, ensuring that every bolt is tightened and every wire is perfectly routed.</p>
+                <p>We respect your property, ensuring minimal disruption during the installation process, and leaving the site spotless upon completion.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Waterproof roof penetration techniques</li>
+                    <li><i class="fas fa-check-circle"></i> Concealed and safe electrical wiring</li>
+                    <li><i class="fas fa-check-circle"></i> Rigorous testing and commissioning protocols</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Service 4: Net Metering -->
+        <div class="service-row">
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=800" alt="Power Grid Net Metering">
+            </div>
+            <div class="service-info">
+                <i class="fas fa-file-signature"></i>
+                <h3>Net Metering & Approvals</h3>
+                <p>Dealing with government utilities and power grids can be frustrating. We take that burden off your shoulders by handling all the regulatory paperwork required for Net Metering.</p>
+                <p>Net Metering allows you to send excess power back to the grid, spinning your meter backward and earning you energy credits.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Utility interconnection applications</li>
+                    <li><i class="fas fa-check-circle"></i> Local municipality building permits</li>
+                    <li><i class="fas fa-check-circle"></i> Final inspection and grid synchronization</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Service 5: Maintenance -->
+        <div class="service-row">
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800" alt="Solar Maintenance">
+            </div>
+            <div class="service-info">
+                <i class="fas fa-desktop"></i>
+                <h3>Maintenance & Monitoring</h3>
+                <p>Solar panels are low-maintenance, but not zero-maintenance. Dust and debris can reduce efficiency by up to 20%. We offer comprehensive O&M (Operations & Maintenance) packages.</p>
+                <p>You also get access to a mobile app to monitor your system's performance in real-time, 24/7.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Scheduled panel washing and visual inspections</li>
+                    <li><i class="fas fa-check-circle"></i> Inverter health checks and software updates</li>
+                    <li><i class="fas fa-check-circle"></i> Real-time cloud-based mobile monitoring</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="process-section">
+        <div class="title">
+            <h2>Our Process</h2>
+            <div class="line"></div>
+            <p>Four simple steps to energy independence.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Consultation</h4>
+                <p>We review your electricity bills and assess your property to determine the perfect solar system size for your needs.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Design & Permitting</h4>
+                <p>Our engineers create custom blueprints while our team secures all necessary local and utility approvals.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>Installation</h4>
+                <p>Our certified technicians install your panels swiftly and safely, usually completing residential jobs in just 1-3 days.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>Power On & Save</h4>
+                <p>We sync your system to the grid. You instantly start generating clean power and saving money on day one.</p>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="font-size: 1.4rem; color: white; margin-bottom: 15px;">
+                    VISIONARY<span style="color: var(--solar-gold);">GROWTH</span>
+                </div>
+                <p>Empowering businesses and homes with sustainable, affordable solar solutions. Switch today and save tomorrow.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Our Services</a>
+                <a href="index.html#projects">Recent Projects</a>
+                <a href="index.html#contact">Get a Quote</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--solar-gold); width: 20px;"></i> 123 Solar Estate, Energy Hub, City</p>
+                <p><i class="fas fa-phone-alt" style="color: var(--solar-gold); width: 20px;"></i> +1 (234) 567 8900</p>
+                <p><i class="fas fa-envelope" style="color: var(--solar-gold); width: 20px;"></i> info@visionarygrowth.com</p>
+            </div>
+            <div class="footer-col">
+                <h3>Business Hours</h3>
+                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                <p>Saturday: 10:00 AM - 2:00 PM</p>
+                <p>Sunday: Closed</p>
+                <p style="color: var(--solar-gold); font-weight: 600; margin-top: 10px;">24/7 Monitoring Support</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Visionary Growth Solution. All Rights Reserved. | Designed for Sustainability</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

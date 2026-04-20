@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Gallery | Visionary Growth Solution</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary-blue: #0a192f;
+            --solar-gold: #f39c12;
+            --eco-green: #27ae60;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --gray-text: #adb5bd;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-color: var(--light-bg);
+        }
+
+        section { padding: 80px 10%; }
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        .btn-gold { background: var(--solar-gold); color: white; }
+        .btn-gold:hover { background: #d3850e; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4); }
+
+        .title { text-align: center; margin-bottom: 50px; }
+        .title h2 { font-size: 2.5rem; color: var(--primary-blue); }
+        .title .line { width: 70px; height: 4px; background: var(--solar-gold); margin: 10px auto; }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 10%; background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); }
+        .logo span { color: var(--solar-gold); }
+        .nav-links { display: flex; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { color: var(--primary-blue); font-weight: 500; transition: var(--transition); font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--solar-gold); }
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-blue); }
+
+        /* --- Inner Page Header --- */
+        .page-header {
+            height: 50vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1558444479-c8f01052478d?auto=format&fit=crop&q=80&w=1920') center/cover;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white); margin-top: 70px;
+        }
+        .page-header h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .page-header p { font-size: 1.2rem; color: var(--solar-gold); }
+
+        /* --- Gallery Section --- */
+        .gallery-section {
+            background: var(--white);
+        }
+        
+        /* Filter Buttons */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            padding: 10px 25px;
+            background: var(--light-bg);
+            border: 2px solid transparent;
+            color: var(--primary-blue);
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--solar-gold);
+            color: var(--white);
+            border-color: var(--solar-gold);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 280px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+        .gallery-item.hide {
+            display: none; /* Used for filtering JS */
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Image Overlay */
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 25, 47, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-overlay h3 {
+            color: var(--solar-gold);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        .gallery-overlay p {
+            font-size: 1rem;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.1s;
+        }
+        .gallery-item:hover .gallery-overlay h3, 
+        .gallery-item:hover .gallery-overlay p {
+            transform: translateY(0);
+        }
+
+        /* --- Call To Action Banner --- */
+        .cta-banner { background: var(--solar-gold); text-align: center; padding: 60px 10%; color: var(--white); }
+        .cta-banner h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-blue); }
+        .cta-banner p { font-size: 1.2rem; margin-bottom: 30px; max-width: 700px; margin-inline: auto; color: var(--primary-blue); }
+        .cta-banner .btn-dark { background: var(--primary-blue); color: var(--white); }
+        .cta-banner .btn-dark:hover { background: #071222; }
+
+        /* --- Footer --- */
+        footer { background: var(--primary-blue); color: var(--white); padding: 60px 10% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h3 { color: var(--solar-gold); margin-bottom: 20px; position: relative; }
+        .footer-col h3::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 40px; height: 2px; background: var(--white); }
+        .footer-col p, .footer-col a { color: var(--gray-text); font-size: 0.9rem; margin-bottom: 10px; display: block; transition: var(--transition); }
+        .footer-col a:hover { color: var(--solar-gold); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; padding: 0; }
+        .social-links a:hover { background: var(--solar-gold); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: var(--gray-text); }
+
+        /* Floating WhatsApp */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; box-shadow: 2px 2px 15px rgba(0,0,0,0.2); z-index: 1000; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1); background: #128c7e; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links { position: fixed; top: 70px; right: -100%; background: var(--white); width: 80%; height: 100vh; flex-direction: column; padding: 50px; transition: 0.5s; box-shadow: -5px 0 10px rgba(0,0,0,0.1); }
+            .nav-links.active { right: 0; }
+            .nav-links li { margin: 20px 0; }
+            .menu-btn { display: block; }
+            .page-header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <div class="logo">Visionary<span>Growth</span></div>
+       <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Servie.html">Services</a></li>
+            <li><a href="Gallery.html">Gallery</a></li>
+            <li><a href="Contact.html">Contact</a></li>    
+            <li><a href="Contact.html" class="btn btn-gold" style="color: white; padding: 10px 20px;">Get Quote</a></li>
+        </ul>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div>
+            <h1>Project Gallery</h1>
+            <p>Showcasing Our Commitment to Clean Energy</p>
+        </div>
+    </header>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="title">
+            <h2>Our Installations</h2>
+            <div class="line"></div>
+            <p>Browse through our successful solar setups across various sectors.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="residential">Residential</button>
+            <button class="filter-btn" data-filter="commercial">Commercial</button>
+            <button class="filter-btn" data-filter="industrial">Industrial</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+            
+            <!-- Item 1: Industrial -->
+            <div class="gallery-item industrial">
+                <img src="https://images.unsplash.com/photo-1558444479-c8f01052478d?auto=format&fit=crop&q=80&w=600" alt="Industrial Solar Park">
+                <div class="gallery-overlay">
+                    <h3>Mega Solar Park</h3>
+                    <p>Industrial • 500kW Capacity</p>
+                </div>
+            </div>
+
+            <!-- Item 2: Residential -->
+            <div class="gallery-item residential">
+                <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&q=80&w=600" alt="Residential Solar">
+                <div class="gallery-overlay">
+                    <h3>Eco-Friendly Home</h3>
+                    <p>Residential • 10kW System</p>
+                </div>
+            </div>
+
+            <!-- Item 3: Commercial -->
+            <div class="gallery-item commercial">
+                <img src="https://images.unsplash.com/photo-1594398901394-4e34939a4fd0?auto=format&fit=crop&q=80&w=600" alt="Commercial Rooftop">
+                <div class="gallery-overlay">
+                    <h3>Corporate Office</h3>
+                    <p>Commercial • 100kW Rooftop</p>
+                </div>
+            </div>
+
+            <!-- Item 4: Residential -->
+            <div class="gallery-item residential">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=600" alt="Villa Solar">
+                <div class="gallery-overlay">
+                    <h3>Luxury Villa Setup</h3>
+                    <p>Residential • 25kW Off-Grid</p>
+                </div>
+            </div>
+
+            <!-- Item 5: Industrial -->
+            <div class="gallery-item industrial">
+                <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&q=80&w=600" alt="Factory Ground Mount">
+                <div class="gallery-overlay">
+                    <h3>Factory Ground Mount</h3>
+                    <p>Industrial • 1.2MW Capacity</p>
+                </div>
+            </div>
+
+            <!-- Item 6: Commercial -->
+            <div class="gallery-item commercial">
+                <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80&w=600" alt="Warehouse Solar">
+                <div class="gallery-overlay">
+                    <h3>Logistics Warehouse</h3>
+                    <p>Commercial • 250kW System</p>
+                </div>
+            </div>
+
+            <!-- Item 7: Residential -->
+            <div class="gallery-item residential">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600" alt="Suburban Home">
+                <div class="gallery-overlay">
+                    <h3>Suburban Home</h3>
+                    <p>Residential • 8kW Net Metered</p>
+                </div>
+            </div>
+
+            <!-- Item 8: Commercial -->
+            <div class="gallery-item commercial">
+                <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=600" alt="Shopping Mall Solar">
+                <div class="gallery-overlay">
+                    <h3>Shopping Mall Array</h3>
+                    <p>Commercial • 400kW System</p>
+                </div>
+            </div>
+
+            <!-- Item 9: Industrial -->
+            <div class="gallery-item industrial">
+                <img src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&q=80&w=600" alt="Agriculture Solar">
+                <div class="gallery-overlay">
+                    <h3>Agricultural Solar Farm</h3>
+                    <p>Industrial • 800kW Capacity</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="font-size: 1.4rem; color: white; margin-bottom: 15px;">
+                    VISIONARY<span style="color: var(--solar-gold);">GROWTH</span>
+                </div>
+                <p>Empowering businesses and homes with sustainable, affordable solar solutions. Switch today and save tomorrow.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Our Services</a>
+                <a href="gallery.html">Project Gallery</a>
+                <a href="index.html#contact">Get a Quote</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--solar-gold); width: 20px;"></i> 123 Solar Estate, Energy Hub, City</p>
+                <p><i class="fas fa-phone-alt" style="color: var(--solar-gold); width: 20px;"></i> +1 (234) 567 8900</p>
+                <p><i class="fas fa-envelope" style="color: var(--solar-gold); width: 20px;"></i> info@visionarygrowth.com</p>
+            </div>
+            <div class="footer-col">
+                <h3>Business Hours</h3>
+                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                <p>Saturday: 10:00 AM - 2:00 PM</p>
+                <p>Sunday: Closed</p>
+                <p style="color: var(--solar-gold); font-weight: 600; margin-top: 10px;">24/7 Monitoring Support</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Visionary Growth Solution. All Rights Reserved. | Designed for Sustainability</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu & Gallery Filter -->
+    <script>
+        // 1. Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // 2. Gallery Filtering Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(button => button.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                // Get filter value (all, residential, commercial, industrial)
+                const filterValue = btn.getAttribute('data-filter');
+
+                // Loop through gallery items
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                        item.classList.remove('hide');
+                    } else {
+                        item.classList.add('hide');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
